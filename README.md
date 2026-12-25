@@ -43,15 +43,13 @@ python setup.py develop
 pip install -r requirements.txt
 ```
 
-# Getting Started
+## Getting Started
 
 The dataset and model configurations are available for [V1.0, single-class detection](./K-Radar-main-repo/configs/cfg_PP_TMF_v1.0.yaml) and [V2.0, two-class detection](./K-Radar-main-repo/configs/cfg_PP_TMF_v2.0.yaml).
 
 ## Dataset Preparation
 
-### 1. Dataset download
-
-### K-Radar Dataset Preparation
+### 1.K-Radar Dataset Preparation
 
 1. Download the required sequence data from the [official K-Radar dataset](https://drive.google.com/drive/folders/1IfKu-jKB1InBXmfacjMKQ4qTm8jiHrG_). See the [K-Radar dataset documentation](https://github.com/kaist-avelab/K-Radar/blob/main/docs/dataset.md) for the directory structure.
 
@@ -70,5 +68,14 @@ The dataset and model configurations are available for [V1.0, single-class detec
    - [TMF V2.0](./K-Radar-main-repo/configs/cfg_PP_TMF_v2.0.yaml) — two-class detection (Sedan and Bus or Truck).
 
 ### 2. Dataset structure
+
+## Training & Testing
+
+### Pretrained model weight
+
+The pretrained model weight can be found [here](TMF-main/K-Radar-main-repo/logs).
+
+
+
 
 
