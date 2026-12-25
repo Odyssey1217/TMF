@@ -15,14 +15,14 @@ This repo is also a codebase for LiDAR-4D radar fusion based 3D object detection
 
 This code is primarily based on [K-Radar](https://github.com/kaist-avelab/K-Radar).
 
-### 1.Clone (or download) the source code
+### 1. Clone (or download) the source code
 
 ```bash
 git clone https://github.com/Odyssey1217/TMF.git 
 cd TMF
 ```
 
-### 2.Create conda environment and set up the base dependencies
+### 2. Create conda environment and set up the base dependencies
 
 ```bash
 conda create --name tmf python=3.8.20 pip
@@ -31,7 +31,7 @@ python -m pip install "torch==1.10.1+cu111" "torchvision==0.11.2+cu111" "torchau
 python -m pip install "spconv-cu111==2.1.25" "cumm-cu111==0.2.9"
 ```
 
-### 3.Install pcdet
+### 3. Install pcdet
 
 ```bash
 python setup.py develop
@@ -49,7 +49,7 @@ The dataset and model configurations are available for [V1.0, single-class detec
 
 ## Dataset Preparation
 
-### 1.K-Radar Dataset Preparation
+### 1. K-Radar Dataset Preparation
 
 1. Download the required sequence data from the [official K-Radar dataset](https://drive.google.com/drive/folders/1IfKu-jKB1InBXmfacjMKQ4qTm8jiHrG_). See the [K-Radar dataset documentation](https://github.com/kaist-avelab/K-Radar/blob/main/docs/dataset.md) for the directory structure.
 
@@ -71,11 +71,11 @@ The dataset and model configurations are available for [V1.0, single-class detec
 
 ## Training & Testing
 
-### Pretrained model weight
+### 1. Pretrained model weight
 
 The pretrained model weight can be found [here](TMF-main/K-Radar-main-repo/logs).
 
-Train a model
+### 2. Train a model
 
 Train with a single GPU:
 
@@ -88,3 +88,40 @@ Train with multiple GPUs:
 ```bash
 CUDA_VISIBLE_DEVICES=1,2 python -m torch.distributed.launch --nproc_per_node=2 --master_port=29502 main_train_0.py
 ```
+
+### 3. Test and evaluate a model
+
+Test with a single GPU:
+
+```bash
+python main_cond_0.py
+```
+
+Test with multiple GPUs:
+
+```bash
+CUDA_VISIBLE_DEVICES=1,2 python -m torch.distributed.launch --nproc_per_node=2 --master_port=29502 main_cond_0.py
+```
+
+# Citation
+
+If you are using our project for your research, please cite the following paper:
+
+```bash
+@misc{tmf,
+      title={Reliability-Aware Temporal Multimodal Fusion of LiDAR and 4D Radar for Adverse-Weather 3D Object Detection}, 
+      author={Weikang Gu, Hongwei Lin, Xiaolu Chen, Xun Huang, Zhihong Liu, Chenglu Wen, and Cheng Wang},
+      year={2026},
+      eprint={8587784},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV},
+      url={https://arxiv.org/abs/8587784}, 
+}
+```
+
+# Acknowledgements
+
+Thank for the excellent 3D object detection codebases [OpenPCDet](https://github.com/open-mmlab/OpenPCDet).
+
+Thank for the excellent 4D radar dataset [K-Radar](https://github.com/kaist-avelab/K-Radar) Dataset to download dataset.
+
