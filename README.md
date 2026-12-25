@@ -47,7 +47,9 @@ pip install -r requirements.txt
 
 The dataset and model configurations are available for [V1.0, single-class detection](./K-Radar-main-repo/configs/cfg_PP_TMF_v1.0.yaml) and [V2.0, two-class detection](./K-Radar-main-repo/configs/cfg_PP_TMF_v2.0.yaml).
 
-## Dataset Preparation
+## K-Radar Dataset Preparation
+
+TMF reads K-Radar data by sequence. The layout below follows the dataset and project directories used in our training setup.
 
 ### 1. K-Radar Dataset Preparation
 
@@ -68,6 +70,114 @@ The dataset and model configurations are available for [V1.0, single-class detec
    - [TMF V2.0](./K-Radar-main-repo/configs/cfg_PP_TMF_v2.0.yaml) — two-class detection (Sedan and Bus or Truck).
 
 ### 2. Dataset structure
+
+#### Dataset root
+
+The K-Radar dataset root contains 58 sequence directories and a separate directory for preprocessed sparse 4D radar point clouds.
+
+```text
+/home/data/data/K-Radar-dataset/
+├── 1/
+├── 2/
+├── ...
+├── 58/
+├── sparse_radar_tensor_wide_range/
+├── gt_database_v1_1/
+├── gt_database_v2_0/
+├── kradar_dbinfos_v1_1.pkl
+├── kradar_dbinfos_v2_0.pkl
+├── lidar_for_v/
+├── lidar_for_v_all/
+└── radar_for_v_all/
+```
+
+#### Sequence structure
+
+Sequence `1` is shown below. TMF reads the 64-beam LiDAR point clouds from `os2-64/`, the Radar–LiDAR calibration from `info_calib/`, and the sequence conditions from `description.txt`. The original filenames in `info_label/` are used to look up the split and the corresponding revised annotations.
+
+```text
+./data/K-Radar-dataset/1/
+├── cam-front/
+│   ├── cam-front_00002.png
+│   └── ...
+├── cam-left/
+├── cam-rear/
+├── cam-right/
+├── info_calib/
+│   └── calib_radar_lidar.txt
+├── info_label/
+│   ├── 00033_00001.txt
+│   └── ...
+├── os1-128/
+│   ├── os1-128_00001.pcd
+│   └── ...
+├── os2-64/
+│   ├── os2-64_00001.pcd
+│   └── ...
+├── time_info/
+│   ├── os2-64.txt
+│   ├── cam-front.txt
+│   └── ...
+└── description.txt
+```
+
+#### Sparse 4D radar point clouds
+
+The `rtnh_wider_1p_1/` directory contains one `.npy` file per radar frame. The data loader uses the sequence poses to align historical radar frames to the current frame and appends a relative time feature during loading.
+
+```text
+./data/K-Radar-dataset/sparse_radar_tensor_wide_range/
+└── rtnh_wider_1p_1/
+    ├── 1/
+    │   ├── sprdr_00033.npy
+    │   └── ...
+    ├── 2/
+    ├── ...
+    └── 58/
+```
+
+#### Splits, revised annotations, and poses
+
+Training and testing share the same sequence directories. Each line in `train.txt` or `test.txt` records a sample as `sequence_id,label_filename`. Both TMF configurations use the K-Radar **v2.1** annotations.
+
+```text
+/home/gwk/
+├── TMF-main/
+│   └── K-Radar-main-repo/
+│       ├── resources/
+│       │   └── split/
+│       │       ├── train.txt
+│       │       └── test.txt
+│       └── tools/
+│           └── revise_label/
+│               ├── kradar_revised_label_v1_1/
+│               │   ├── 1_info_label_revised/
+│               │   └── ...
+│               └── kradar_revised_label_v2_1/
+│                   └── KRadar_revised_visibility/
+│                       ├── 1/
+│                       │   ├── 00033_00001.txt
+│                       │   └── ...
+│                       ├── 2/
+│                       ├── ...
+│                       └── 58/
+└── odometry/
+    └── gt/
+        ├── gt_01.txt
+        ├── gt_02.txt
+        ├── ...
+        └── gt_58.txt
+```
+
+For example, the split entry `1,00033_00001.txt` refers to these files:
+
+| Input | Path relative to its data directory |
+| --- | --- |
+| LiDAR point cloud | `1/os2-64/os2-64_00001.pcd` |
+| Sparse radar point cloud | `1/sprdr_00033.npy` |
+| Revised v2.1 annotation | `1/00033_00001.txt` |
+| Sequence poses | `gt_01.txt` |
+
 
 ## Training & Testing
 
