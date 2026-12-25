@@ -75,7 +75,16 @@ The dataset and model configurations are available for [V1.0, single-class detec
 
 The pretrained model weight can be found [here](TMF-main/K-Radar-main-repo/logs).
 
+Train a model
 
+Train with a single GPU:
 
+```bash
+python main_train_0.py
+```
 
+Train with multiple GPUs:
 
+```bash
+CUDA_VISIBLE_DEVICES=1,2 python -m torch.distributed.launch --nproc_per_node=2 --master_port=29502 main_train_0.py
+```
