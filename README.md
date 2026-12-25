@@ -213,6 +213,10 @@ Test with multiple GPUs:
 CUDA_VISIBLE_DEVICES=1,2 python -m torch.distributed.launch --nproc_per_node=2 --master_port=29502 main_cond_0.py
 ```
 
+<p align="center">
+  <img src="./assets/visual.png" alt="Overview of the TMF framework" width="800">
+</p>
+
 # Citation
 
 If you are using our project for your research, please cite the following paper:
