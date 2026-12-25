@@ -76,7 +76,7 @@ TMF reads K-Radar data by sequence. The layout below follows the dataset and pro
 The K-Radar dataset root contains 58 sequence directories and a separate directory for preprocessed sparse 4D radar point clouds.
 
 ```text
-/home/data/data/K-Radar-dataset/
+./data/K-Radar-dataset/
 ├── 1/
 ├── 2/
 ├── ...
