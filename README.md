@@ -3,3 +3,66 @@
 <p align="center">
   <img src="./assets/overview.png" alt="Overview of the TMF framework" width="800">
 </p>
+
+# Introduction
+👋 This is the official repository for ICLR2027 - TMF.
+
+This repo is also a codebase for LiDAR-4D radar fusion based 3D object detection on the K-Radar dataset!
+
+# Based on K-Radar dataset
+
+## Installion
+
+This code is primarily based on [K-Radar](https://github.com/kaist-avelab/K-Radar).
+
+### 1.Clone (or download) the source code
+
+```bash
+git clone https://github.com/Odyssey1217/TMF.git 
+cd TMF
+```
+
+### 2.Create conda environment and set up the base dependencies
+
+```bash
+conda create --name tmf python=3.8.20 pip
+conda activate tmf
+python -m pip install "torch==1.10.1+cu111" "torchvision==0.11.2+cu111" "torchaudio==0.10.1+cu111" --extra-index-url https://download.pytorch.org/whl/cu111
+python -m pip install "spconv-cu111==2.1.25" "cumm-cu111==0.2.9"
+```
+
+### 3.Install pcdet
+
+```bash
+python setup.py develop
+```
+
+### 4. Install required environment
+
+```bash
+pip install -r requirements.txt
+```
+
+# Getting Started
+
+The dataset and model configurations are available for [V1.0](./K-Radar-main-repo/configs/cfg_PP_TMF_v1.0.yaml) and [V2.0](./K-Radar-main-repo/configs/cfg_PP_TMF_v2.0.yaml).
+
+## Dataset Preparation
+
+### 1. Dataset download
+
+### K-Radar Dataset Preparation
+
+1. Download the required sequence data from the [official K-Radar dataset](https://drive.google.com/drive/folders/1IfKu-jKB1InBXmfacjMKQ4qTm8jiHrG_). See the [K-Radar dataset documentation](https://github.com/kaist-avelab/K-Radar/blob/main/docs/dataset.md) for the directory structure.
+
+2. Download the preprocessed sparse radar data required by your configuration:
+   - [Sparse radar point clouds generated from polar radar tensors](https://drive.google.com/drive/folders/1NvAcq2nnIUWXSOdY5sWOHXv2NvSfGLnZ)
+   - [Wide-range sparse radar data generated from Cartesian radar cubes](https://drive.google.com/drive/folders/1r0Q8XPcQuc2AXSIOmSZUQsHezcrKc46R)
+
+3. For V2.0 experiments, also download the [refined K-Radar V2.0 labels](https://drive.google.com/file/d/1hEN7vdqoLaHZFf7woj5nj4hjpP88f7gU/view?usp=sharing).
+
+4. Extract the archives and update the dataset paths in the [V1.0 config](./K-Radar-main-repo/configs/cfg_PP_TMF_v1.0.yaml) or the [V2.0 config](./K-Radar-main-repo/configs/cfg_PP_TMF_v2.0.yaml)..
+
+### 2. Dataset structure
+
+
