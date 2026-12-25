@@ -45,7 +45,7 @@ pip install -r requirements.txt
 
 # Getting Started
 
-The dataset and model configurations are available for [V1.0](./K-Radar-main-repo/configs/cfg_PP_TMF_v1.0.yaml) and [V2.0](./K-Radar-main-repo/configs/cfg_PP_TMF_v2.0.yaml).
+The dataset and model configurations are available for [V1.0, single-class detection](./K-Radar-main-repo/configs/cfg_PP_TMF_v1.0.yaml) and [V2.0, two-class detection](./K-Radar-main-repo/configs/cfg_PP_TMF_v2.0.yaml).
 
 ## Dataset Preparation
 
@@ -59,9 +59,15 @@ The dataset and model configurations are available for [V1.0](./K-Radar-main-rep
    - [Sparse radar point clouds generated from polar radar tensors](https://drive.google.com/drive/folders/1NvAcq2nnIUWXSOdY5sWOHXv2NvSfGLnZ)
    - [Wide-range sparse radar data generated from Cartesian radar cubes](https://drive.google.com/drive/folders/1r0Q8XPcQuc2AXSIOmSZUQsHezcrKc46R)
 
-3. For V2.0 experiments, also download the [refined K-Radar V2.0 labels](https://drive.google.com/file/d/1hEN7vdqoLaHZFf7woj5nj4hjpP88f7gU/view?usp=sharing).
+3. Download the **K-Radar V2.1 annotations** (`kradar_revised_label_v2_1.zip`)
+   from the `tools/revise_label` directory of the official K-Radar repository.
+   Both TMF configurations use the same V2.1 annotations.
+   See the [official K-Radar label documentation](https://github.com/kaist-avelab/K-Radar/blob/main/docs/dataset.md#revising-k-radar-label).
 
-4. Extract the archives and update the dataset paths in the [V1.0 config](./K-Radar-main-repo/configs/cfg_PP_TMF_v1.0.yaml) or the [V2.0 config](./K-Radar-main-repo/configs/cfg_PP_TMF_v2.0.yaml)..
+4. Extract the archives and update the dataset and annotation paths in
+   the configuration for your detection setting:
+   - [TMF V1.0](./K-Radar-main-repo/configs/cfg_PP_TMF_v1.0.yaml) — single-class detection (Sedan).
+   - [TMF V2.0](./K-Radar-main-repo/configs/cfg_PP_TMF_v2.0.yaml) — two-class detection (Sedan and Bus or Truck).
 
 ### 2. Dataset structure
 
