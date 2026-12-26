@@ -1,11 +1,11 @@
 # [ICLR 2027]: Reliability-Aware Temporal Multimodal Fusion of LiDAR and 4D Radar for Adverse-Weather 3D Object Detection
-🎈🎈🎈[![arXiv Paper](https://img.shields.io/badge/arXiv-Paper-brightgreen)](https://arxiv.org/abs/8587784) Congratulations to our TMF paper was accepted by the Fifteenth International Conference on Learning Representations (ICLR 2027).
+🎈🎈🎈[![arXiv Paper](https://img.shields.io/badge/arXiv-Paper-brightgreen)](https://arxiv.org/abs/8587784) Congratulations to our TMF paper was accepted by **the Fifteenth International Conference on Learning Representations (ICLR 2027)**.
 <p align="center">
   <img src="./assets/overview.png" alt="Overview of the TMF framework" width="800">
 </p>
 
 # Introduction
-👋 This is the official repository for ICLR2027 - TMF.
+👋 This is the official repository for **ICLR2027** - **TMF**.
 
 This repo is also a codebase for LiDAR-4D radar fusion based 3D object detection on the K-Radar dataset!
 
