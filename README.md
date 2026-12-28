@@ -68,8 +68,8 @@ TMF reads K-Radar data by sequence. The layout below follows the dataset and pro
 
 4. Extract the archives and update the dataset and annotation paths in
    the configuration for your detection setting:
-   - [TMF V1.0](./K-Radar-main-repo/configs/cfg_PP_TMF_v1.0.yaml) — single-class detection (Sedan).
-   - [TMF V2.0](./K-Radar-main-repo/configs/cfg_PP_TMF_v2.0.yaml) — two-class detection (Sedan and Bus or Truck).
+   - [TMF V1.0](https://github.com/Odyssey1217/TMF/blob/main/K-Radar-main-repo/configs/cfg_PP_TMF_v1.0.yml) — single-class detection (Sedan).
+   - [TMF V2.0](https://github.com/Odyssey1217/TMF/blob/main/K-Radar-main-repo/configs/cfg_PP_TMF_v2.0.yml) — two-class detection (Sedan and Bus or Truck).
 
 ### 2. Dataset structure
 
