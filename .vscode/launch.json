@@ -1,0 +1,26 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Python 调试程序: DDP两卡(GPU 1)",
+            "type": "debugpy",
+            "request": "launch",
+
+            "module": "torch.distributed.run",
+
+            "console": "integratedTerminal",
+            "subProcess": true,
+
+            "env": {
+                "CUDA_VISIBLE_DEVICES": "1",
+                "OMP_NUM_THREADS": "1"
+            },
+
+            "args": [
+                "--nproc_per_node=1",
+                "--master_port=29501",
+                "${workspaceFolder}/K-Radar-main-repo/main_train_0.py"
+            ]
+        }
+    ]
+}
