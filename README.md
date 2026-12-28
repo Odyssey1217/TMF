@@ -185,7 +185,7 @@ For example, the split entry `1,00033_00001.txt` refers to these files:
 
 ### 1. Pretrained model weight
 
-The pretrained model weight can be found [here](TMF-main/K-Radar-main-repo/logs).
+The pretrained model weight can be found in [v1.0](https://huggingface.co/weikanggu/TMF/blob/main/v1.0.pt) and [v2.0](https://huggingface.co/weikanggu/TMF/blob/main/v2.0.pt).
 
 ### 2. Train a model
 
