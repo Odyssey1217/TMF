@@ -47,7 +47,7 @@ pip install -r requirements.txt
 
 ## Getting Started
 
-The dataset and model configurations are available for [V1.0, single-class detection](https://github.com/Odyssey1217/TMF/K-Radar-main-repo/configs/cfg_PP_TMF_v1.0.yaml) and [V2.0, two-class detection](https://github.com/Odyssey1217/TMF/K-Radar-main-repo/configs/cfg_PP_TMF_v2.0.yaml).
+The dataset and model configurations are available for [V1.0, single-class detection](https://github.com/Odyssey1217/TMF/blob/main/K-Radar-main-repo/configs/cfg_PP_TMF_v1.0.yml) and [V2.0, two-class detection](https://github.com/Odyssey1217/TMF/blob/main/K-Radar-main-repo/configs/cfg_PP_TMF_v2.0.yml).
 
 ## K-Radar Dataset Preparation
 
