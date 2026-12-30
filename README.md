@@ -228,10 +228,10 @@ If you are using our project for your research, please cite the following paper:
       title={Reliability-Aware Temporal Multimodal Fusion of LiDAR and 4D Radar for Adverse-Weather 3D Object Detection}, 
       author={Weikang Gu, Hongwei Lin, Xiaolu Chen, Xun Huang, Zhihong Liu, Chenglu Wen, and Cheng Wang},
       year={2026},
-      eprint={8587784},
+      eprint={2612.41717},
       archivePrefix={arXiv},
       primaryClass={cs.CV},
-      url={https://arxiv.org/abs/8587784}, 
+      url={https://arxiv.org/abs/2612.41717}, 
 }
 ```
 
